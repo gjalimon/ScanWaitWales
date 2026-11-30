@@ -6,9 +6,7 @@ Mae'r dudalen hon yn dogfennu anghysondebau adrodd hysbys, cafeatau gweinyddol, 
 
 ## Ffynhonnell y Set Ddata a Metadata Swyddogol
 
-* **Set Ddata:** [Gwasanaethau diagnostig: amseroedd aros llwybrau, 
-Awst 2024 ymlaen (ID y Set Ddata: `3c2720e6-95ae-4eeb-9e88-ed74bb40c6b9`)](https://stats.gov.wales/en-GB/3c2720e6-95ae-4eeb-9e88-ed74bb40c6b9/start#about)
-* **Dynodiad a Chyhoeddwr:** Ystadegau swyddogol achrededig a gyhoeddir gan **Lywodraeth Cymru** (**stats.healthinfo@gov.wales**).
+* **Set Ddata:** [Gwasanaethau diagnostig: amseroedd aros llwybrau, Awst 2024 ymlaen](https://stats.gov.wales/en-GB/3c2720e6-95ae-4eeb-9e88-ed74bb40c6b9/start#about) (ID StatsWales: `3c2720e6-95ae-4eeb-9e88-ed74bb40c6b9`)
 * **Darparwr Data a Chasglu:** Wedi'i lunio gan **Iechyd a Gofal Digidol Cymru (DHCW)** o'r ffurflen **Amseroedd Aros Gwasanaethau Diagnostig a Therapi (DATS)**, a dynnir yn uniongyrchol o systemau gweinyddol cleifion Byrddau Iechyd Lleol.
 * **Cwmpas ac Amserlen Gyhoeddi:** Yn cwmpasu cipluniau misol o **Awst 2024 i Fedi 2026** (cyhoeddwyd y set ddata gyntaf ar **23 Hydref 2025**; y diweddariad nesaf wedi'i drefnu ar gyfer **23 Rhagfyr 2026**).
 * **Dogfennaeth Ansawdd Swyddogol Gysylltiedig:** [Crynodeb o weithgarwch a pherfformiad y GIG: adroddiad ansawdd (Llywodraeth Cymru)](https://www.gov.wales/nhs-activity-and-performance-summary-september-and-october-2026-html)

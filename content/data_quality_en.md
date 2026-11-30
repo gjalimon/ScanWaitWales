@@ -6,8 +6,7 @@ This page documents known reporting anomalies, administrative caveats, and data-
 
 ## Dataset Source & Official Metadata
 
-* **Dataset:** [Diagnostic services: pathway waiting times, August 2024 onwards 
-(Dataset ID: `3c2720e6-95ae-4eeb-9e88-ed74bb40c6b9`)](https://stats.gov.wales/en-GB/3c2720e6-95ae-4eeb-9e88-ed74bb40c6b9/start#about)
+* **Dataset:** [Diagnostic services: pathway waiting times, August 2024 onwards](https://stats.gov.wales/en-GB/3c2720e6-95ae-4eeb-9e88-ed74bb40c6b9/start#about) (StatsWales ID: `3c2720e6-95ae-4eeb-9e88-ed74bb40c6b9`)
 
 * **Designation & Publisher:** Accredited official statistics published by the **Welsh Government** (**stats.healthinfo@gov.wales**).
 * **Data Provider & Collection:** Compiled by **Digital Health and Care Wales (DHCW)** from the **Diagnostic and Therapy Services Waiting Times (DATS)** return, drawn directly from Local Health Board patient administrative systems.
