@@ -1,0 +1,24 @@
+# Future Development: Towards HealthWaitWales
+
+ScanWait Wales currently focuses on NHS Wales diagnostic imaging pathways, but our long-term vision is to evolve the platform into **HealthWaitWales**—a unified, public-friendly tool covering waiting times across wider areas of NHS Wales care.
+
+## Potential Expansion Areas
+
+StatsWales and Digital Health and Care Wales (DHCW) publish several related waiting-time datasets that could be integrated into a future **HealthWaitWales** iteration:
+
+* **Therapy Services:** Allied health pathways such as physiotherapy, occupational therapy, speech and language therapy, and dietetics (measured against the 14-week target).
+* **Referral to Treatment (RTT):** Outpatient, diagnostic, and inpatient/day-case waiting lists across 46 hospital specialties, from initial GP referral to the start of definitive consultant-led treatment.
+* **Cancer Pathways:** Monthly performance and waiting times along the 62-day Suspected Cancer Pathway across tumour sites and health boards.
+* **Emergency Departments:** Attendances and performance against 4-hour, 8-hour, and 12-hour waiting targets across major A&E departments and minor injury units.
+* **Ophthalmology:** Risk-stratified outpatient waiting times for patients assessed as highest risk of irreversible sight loss.
+
+## Current Constraints & Why These Aren't Live Yet
+
+Expanding from diagnostic scans to a multi-service platform faces two practical constraints right now:
+
+* **Hosting & Storage Limits (512 MB):** ScanWait Wales currently operates within a 512 MB hosting storage limit. Processing, caching, and serving multi-year historical series and pre-rendered forecast visualisations across multiple large NHS datasets would exceed our current hosting capacity without upgraded infrastructure.
+* **Volunteer Capacity & Data Validation:** ScanWait Wales is built and maintained entirely by volunteers. As documented on our [Data Quality page](/information/data-quality), official administrative datasets require significant manual auditing, FOI cross-checking, and cleaning to prevent reporting anomalies from misleading the public. Repeating that level of validation and analysis across several new datasets is highly time-consuming and would require dedicated funding or significant investment.
+
+## Get Involved
+
+If you or your organization is interested in sponsoring future development costs or helping grow ScanWait Wales into **HealthWaitWales**, please get in touch via [gjalimon@outlook.com](mailto:gjalimon@outlook.com).

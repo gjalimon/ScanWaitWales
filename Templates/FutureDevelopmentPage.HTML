@@ -4,7 +4,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
-    <title>{{ translations['more_info_future'] }} - ScanWait Wales</title>
+    <title>{{ translations['more_info_future'] }} - {{ translations['nav_brand'] }}</title>
+
+    <style>
+        .markdown-body {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .markdown-body h1,
+        .markdown-body h2 {
+            text-align: center;
+        }
+
+        .markdown-body h3 {
+            color: #005C22;
+            font-family: Verdana;
+            margin-top: 28px;
+            margin-bottom: 10px;
+        }
+
+        .markdown-body hr {
+            border: 0;
+            border-top: 2px solid #005C22;
+            opacity: 0.25;
+            margin: 24px 0;
+        }
+
+        /* Prevent markdown bullet lists from inheriting the sticky green navbar <ul> styling */
+        .markdown-body ul {
+            display: block;
+            position: static;
+            background-color: transparent;
+            list-style-type: disc;
+            padding-left: 28px;
+            margin: 12px 0;
+            overflow: visible;
+            z-index: auto;
+        }
+
+        .markdown-body li {
+            display: list-item;
+            color: #003816;
+            font-family: Verdana;
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .markdown-body a {
+            color: #1C2F8D;
+            text-decoration: underline;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .markdown-body code {
+            background-color: #E3ECE1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 90%;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        @font-face {
+            font-family: 'Open-Dyslexic';
+            src: url("{{ url_for('static', filename='CSS/fonts/OpenDyslexic-Regular.otf') }}") format('opentype');
+        }
+    </style>
 </head>
 
 <body>
@@ -18,6 +87,7 @@
             >
         </a>
     </li>
+    <!-- Language switch button (preserves current page and switches between en and cy) -->
     <li class="left">
         <a href="{{ url_for('future_development_page', lang='cy' if lang == 'en' else 'en') }}" class="language-button">
             {{ translations['language_switch_to'] }}
@@ -32,9 +102,16 @@
 {% set active_subtab = 'future' %}
 {% include '_more_info_nav.HTML' %}
 
-<section style="max-width: 900px; margin: 0 auto; text-align: center;">
-    <h2>{{ translations['more_info_future'] }}</h2>
-    <p>{{ 'Cynnwys datblygiadau yn y dyfodol yn dod yn fuan.' if lang == 'cy' else 'Future development content coming soon.' }}</p>
+<section class="markdown-body">
+    {{ content_html | safe }}
 </section>
+
+<script>
+    // Open external hyperlinks from the content file safely in a new tab
+    document.querySelectorAll(".markdown-body a[href^='http']").forEach(function (link) {
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+    });
+</script>
 </body>
 </html>

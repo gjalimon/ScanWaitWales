@@ -1,0 +1,24 @@
+# Datblygu yn y Dyfodol: Tuag at HealthWaitWales
+
+Mae ScanWait Wales ar hyn o bryd yn canolbwyntio ar lwybrau delweddu diagnostig GIG Cymru, ond ein gweledigaeth hirdymor yw datblygu'r platfform yn **HealthWaitWales**—offeryn unedig, cyfeillgar i'r cyhoedd sy'n cwmpasu amseroedd aros ar draws meysydd ehangach o ofal GIG Cymru.
+
+## Meysydd Ehangu Posibl
+
+Mae StatsWales ac Iechyd a Gofal Digidol Cymru (DHCW) yn cyhoeddi sawl set ddata amseroedd aros gysylltiedig y gellid eu hintegreiddio i fersiwn **HealthWaitWales** yn y dyfodol:
+
+* **Gwasanaethau Therapi:** Llwybrau iechyd perthynol megis ffisiotherapi, therapi galwedigaethol, therapi lleferydd ac iaith, a deieteg (wedi'u mesur yn erbyn y targed 14 wythnos).
+* **Atgyfeirio at Driniaeth (RTT):** Rhestrau aros cleifion allanol, diagnostig, a chleifion mewnol/achosion dydd ar draws 46 o arbenigeddau ysbyty, o'r atgyfeiriad cychwynnol gan feddyg teulu hyd at ddechrau triniaeth bendant dan arweiniad ymgynghorydd.
+* **Llwybrau Canser:** Perfformiad misol ac amseroedd aros ar hyd y Llwybr Canser a Amheuir 62 diwrnod ar draws safleoedd tiwmor a byrddau iechyd.
+* **Adrannau Achosion Brys:** Presenoldeb a pherfformiad yn erbyn targedau aros 4 awr, 8 awr, a 12 awr ar draws prif adrannau Damweiniau ac Achosion Brys ac unedau mân anafiadau.
+* **Offthalmoleg:** Amseroedd aros cleifion allanol wedi'u haenu yn ôl risg ar gyfer cleifion a aseswyd â'r risg uchaf o golli golwg yn anadferadwy.
+
+## Cyfyngiadau Presennol a Pam Nad Yw'r Rhain yn Fyw Eto
+
+Mae ehangu o sganiau diagnostig i blatfform aml-wasanaeth yn wynebu dau gyfyngiad ymarferol ar hyn o bryd:
+
+* **Terfynau Cynnal a Storfa (512 MB):** Mae ScanWait Wales ar hyn o bryd yn gweithredu o fewn terfyn storfa cynnal o 512 MB. Byddai prosesu, storio a gweini cyfresi hanesyddol aml-flwyddyn a delweddiadau rhagolygon wedi'u cyn-rendro ar draws sawl set ddata fawr y GIG yn mynd y tu hwnt i'n capasiti cynnal presennol heb uwchraddio'r seilwaith.
+* **Capasiti Gwirfoddolwyr a Dilysu Data:** Mae ScanWait Wales yn cael ei adeiladu a'i gynnal yn gyfan gwbl gan wirfoddolwyr. Fel y dogfennir ar ein [tudalen Ansawdd Data](/information/data-quality), mae setiau data gweinyddol swyddogol yn gofyn am waith archwilio â llaw sylweddol, croeswirio Rhyddid Gwybodaeth (FOI), a glanhau er mwyn atal anghysondebau adrodd rhag camarwain y cyhoedd. Mae ailadrodd y lefel honno o ddilysu a dadansoddi ar draws sawl set ddata newydd yn cymryd llawer o amser a byddai angen cyllid pwrpasol neu fuddsoddiad sylweddol arno.
+
+## Cymryd Rhan
+
+Os oes gennych chi neu eich sefydliad ddiddordeb mewn noddi costau datblygu yn y dyfodol neu helpu i dyfu ScanWait Wales yn **HealthWaitWales**, cysylltwch â ni drwy [gjalimon@outlook.com](mailto:gjalimon@outlook.com).

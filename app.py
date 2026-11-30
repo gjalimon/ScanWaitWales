@@ -696,10 +696,23 @@ def methodology_page():
 def future_development_page():
     lang = request.args.get("lang", "en")
     translations = get_translations(lang)
+
+    txt_filename = (
+        "future_development_cy.txt" if lang == "cy" else "future_development_en.txt"
+    )
+    txt_path = BASE_DIR / "content" / txt_filename
+    raw_txt = txt_path.read_text(encoding="utf-8")
+
+    content_html = markdown.markdown(
+        raw_txt,
+        extensions=["tables", "fenced_code", "sane_lists"],
+    )
+
     return render_template(
         "FutureDevelopmentPage.HTML",
         translations=translations,
         lang=lang,
+        content_html=content_html,
     )
 
 
