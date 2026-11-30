@@ -289,15 +289,44 @@ def get_fig2(scan_display_name, translations, adult: int = 1):
     df = _load_latest_viz_df()
     df = df[df["adult"] == int(adult)].copy()
 
-    df_2 = df[df["Service_Display"] == scan_display_name].sort_values("Date_YYYY_MM")
+    df_2 = (
+        df[df["Service_Display"] == scan_display_name]
+        .sort_values(["Date_YYYY_MM", "Hospital"])
+        .copy()
+    )
+
+    # 1. Build a strictly chronological list of all months for this scan
+    date_lookup = (
+        df_2[["Date_YYYY_MM", "Date"]]
+        .drop_duplicates()
+        .sort_values("Date_YYYY_MM")
+    )
+    ordered_ym = date_lookup["Date_YYYY_MM"].tolist()
+    ordered_dates = date_lookup["Date"].tolist()
+    ym_to_date = dict(zip(ordered_ym, ordered_dates))
+
+    # 2. Ensure every hospital has an explicit row for every month (NaN where missing, e.g. Bridgend/Royal Glamorgan in March 2026)
+    hospitals = sorted(df_2["Hospital"].unique())
+    full_grid = pd.MultiIndex.from_product(
+        [hospitals, ordered_ym], names=["Hospital", "Date_YYYY_MM"]
+    ).to_frame(index=False)
+    full_grid["Date"] = full_grid["Date_YYYY_MM"].map(ym_to_date)
+
+    df_2 = full_grid.merge(
+        df_2[["Hospital", "Date_YYYY_MM", "Estimated_Median_Waiting_Weeks"]],
+        on=["Hospital", "Date_YYYY_MM"],
+        how="left",
+    )
 
     fig_2 = px.line(
         df_2,
         x="Date",
         y="Estimated_Median_Waiting_Weeks",
         color="Hospital",
+        category_orders={"Date": ordered_dates},
         template="my_theme",
     )
+    fig_2.update_traces(connectgaps=False)
     fig_2.update_layout(
         height=1250,
         xaxis_title="<b>" + translations["chart_xaxis_date"] + "</b>",
