@@ -35,7 +35,7 @@ PHOTO: revee.png
 LINKEDIN: https://www.linkedin.com/in/reveeoa/
 
 ---
-NAME: Faith
+NAME: Faith Hamelin
 ROLE: Dadansoddwr Data, Datblygwr Geomapio a Llwybro
 BIO: Myfyriwr MSc Gwyddor Data a Dadansoddeg ym Mhrifysgol Caerdydd. Yn canolbwyntio ar ddadansoddeg data, gwerthuso gwasanaethau, a chefnogi hygyrchedd gwasanaethau gan ddefnyddio offer geomapio.
 PHOTO: faith.png

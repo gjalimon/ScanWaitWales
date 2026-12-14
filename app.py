@@ -683,12 +683,22 @@ def data_quality_page():
 def methodology_page():
     lang = request.args.get("lang", "en")
     translations = get_translations(lang)
+
+    md_filename = "methodology_cy.md" if lang == "cy" else "methodology_en.md"
+    md_path = BASE_DIR / "content" / md_filename
+    raw_md = md_path.read_text(encoding="utf-8")
+    
+    methodology_html = markdown.markdown(
+        raw_md,
+        extensions=["tables", "fenced_code", "sane_lists"],
+    )
     return render_template(
         "MethodologyPage.HTML",
         translations=translations,
         lang=lang,
+        active_subtab="methodology",
+        methodology_html=methodology_html,
     )
-
 # ============================================================
 # Future Development
 # ============================================================

@@ -35,7 +35,7 @@ PHOTO: revee.png
 LINKEDIN: https://www.linkedin.com/in/reveeoa/
 
 ---
-NAME: Faith
+NAME: Faith Hamelin
 ROLE: Data Analyst, Geomapping and Routing Developer
 BIO: MSc Data Science and Analytics student at Cardiff University. Focused on data analytics, service evaluation, and supporting service accessibility using geomapping tools.
 PHOTO: faith.png
