@@ -87,10 +87,9 @@ HEADING: What the Wait Time Gauge Means
 BODY:
 To make the wait times easy to read at a glance, we classify them into colour zones and use a visual speedometer: According to the Welsh government you should not be waiting more than 8 weeks for your scan.
 
-* **Green:** A wait of 8 weeks or less. (Within government targets)
-* **Orange:** A wait between 9 and 12 weeks.
-* **Red:** A wait of 13 weeks or longer.
-
+- <span style="color: #005C22; font-weight: bold;">Green</span>: A wait of 8 weeks or less. (Within government targets)
+- <span style="color: #B1481B; font-weight: bold;">Orange</span>: A wait between 9 and 12 weeks.
+- <span style="color: #A70626; font-weight: bold;">Red</span>: A wait of 13 weeks or longer.
 ---
 HEADING: Validation
 BODY:

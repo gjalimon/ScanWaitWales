@@ -87,9 +87,9 @@ HEADING: Beth Mae'r Mesurydd Amser Aros yn ei Olygu
 BODY:
 Er mwyn gwneud yr amseroedd aros yn hawdd i'w darllen ar unwaith, rydym yn eu dosbarthu i barthau lliw ac yn defnyddio mesurydd cyflymder gweledol: Yn ôl Llywodraeth Cymru ni ddylech fod yn aros mwy na 8 wythnos am eich sgan.
 
-* **Gwyrdd:** Aros o 8 wythnos neu lai. (O fewn targedau'r llywodraeth)
-* **Oren:** Aros rhwng 9 a 12 wythnos.
-* **Coch:** Aros o 13 wythnos neu fwy.
+- <span style="color: #005C22; font-weight: bold;">Gwyrdd</span>: Aros o 8 wythnos neu lai. (O fewn targedau'r llywodraeth)
+- <span style="color: #B1481B; font-weight: bold;">Oren</span>: Aros rhwng 9 a 12 wythnos.
+- <span style="color: #A70626; font-weight: bold;">Coch</span>: Aros o 13 wythnos neu fwy.
 
 ---
 HEADING: Dilysu

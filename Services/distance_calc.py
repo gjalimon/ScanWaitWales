@@ -1,10 +1,10 @@
-"""Find hospitals for ScanWait Wales using Postcodes.io + free OSRM road routing.
+"""Find hospitals for ScanWait Wales using Postcodes.io + pre-calculated travel CSV.
 
 1. Validate and geocode the Welsh postcode via Postcodes.io.
 2. Keep only hospitals that offer the chosen scan.
 3. Rank hospitals by straight-line Haversine distance and keep the nearest three.
-4. Query the free public OSRM (OpenStreetMap Routing Machine) API for driving
-   and walking distance and duration (no API key required).
+4. Look up pre-calculated driving and walking distance & duration from
+   scanwaitwales_travel.csv (no external routing API required).
 """
 
 from __future__ import annotations
@@ -36,10 +36,11 @@ HOSPITAL_DATA_FILE = (
     / "selected_hospitals_services_coordinates.csv"
 )
 
-OSRM_BASE_URL = "https://router.project-osrm.org/route/v1"
-OSRM_HEADERS = {
-    "User-Agent": "ScanWaitWales/1.0 (NHS Wales diagnostic wait-time informational tool)",
-}
+# Adjust path if you store scanwaitwales_travel.csv elsewhere (e.g. reference_datasets/)
+TRAVEL_DATA_CANDIDATES = [
+    FLASK_APP_DIR / "reference_datasets" / "scanwaitwales_travel.csv",
+    FLASK_APP_DIR / "scanwaitwales_travel.csv",
+]
 
 PUBLIC_HOSPITAL_COLUMNS = [
     "Hospital Name",
@@ -53,9 +54,23 @@ PUBLIC_HOSPITAL_COLUMNS = [
     "_distance_miles",
 ]
 
+REQUIRED_TRAVEL_COLUMNS = {
+    "origin_postcode",
+    "hospital_name",
+    "driving_miles",
+    "driving_seconds",
+    "walking_miles",
+    "walking_seconds",
+}
+
 
 class PostcodeServiceUnavailable(RuntimeError):
     """Raised when Postcodes.io cannot be reached or returns an invalid reply."""
+
+
+def _normalise_postcode(postcode: str) -> str:
+    """Normalise postcodes to uppercase with all whitespace removed for lookup."""
+    return "".join(str(postcode or "").upper().split())
 
 
 def _require_columns(
@@ -63,7 +78,7 @@ def _require_columns(
     required_columns: set[str],
     filename: str,
 ) -> None:
-    """Verify that the hospital reference CSV has the required columns."""
+    """Verify that a CSV has the required columns."""
     missing_columns = required_columns - set(dataframe.columns)
     if missing_columns:
         raise ValueError(
@@ -105,7 +120,56 @@ def load_hospital_data() -> pd.DataFrame:
     return hospitals
 
 
+def _resolve_travel_csv_path() -> Path | None:
+    """Return the path to scanwaitwales_travel.csv if present."""
+    for candidate in TRAVEL_DATA_CANDIDATES:
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def load_travel_lookup() -> dict[tuple[str, str], dict[str, float | None]]:
+    """Load pre-calculated travel metrics from scanwaitwales_travel.csv into a lookup dict."""
+    csv_path = _resolve_travel_csv_path()
+    if csv_path is None:
+        LOGGER.warning(
+            "scanwaitwales_travel.csv not found in expected locations: %s",
+            [str(p) for p in TRAVEL_DATA_CANDIDATES],
+        )
+        return {}
+
+    lookup: dict[tuple[str, str], dict[str, float | None]] = {}
+    usecols = list(REQUIRED_TRAVEL_COLUMNS)
+
+    for chunk in pd.read_csv(csv_path, usecols=usecols, chunksize=250_000):
+        _require_columns(chunk, REQUIRED_TRAVEL_COLUMNS, csv_path.name)
+        for row in chunk.itertuples(index=False):
+            pc_key = _normalise_postcode(row.origin_postcode)
+            hosp_key = str(row.hospital_name or "").strip()
+            if not pc_key or not hosp_key:
+                continue
+
+            lookup[(pc_key, hosp_key)] = {
+                "driving_miles": (
+                    float(row.driving_miles) if pd.notna(row.driving_miles) else None
+                ),
+                "driving_seconds": (
+                    float(row.driving_seconds) if pd.notna(row.driving_seconds) else None
+                ),
+                "walking_miles": (
+                    float(row.walking_miles) if pd.notna(row.walking_miles) else None
+                ),
+                "walking_seconds": (
+                    float(row.walking_seconds) if pd.notna(row.walking_seconds) else None
+                ),
+            }
+
+    LOGGER.info("Loaded %d travel routes from %s", len(lookup), csv_path.name)
+    return lookup
+
+
 HOSPITALS = load_hospital_data()
+TRAVEL_LOOKUP = load_travel_lookup()
 
 
 def get_welsh_hospital_name(english_name: str) -> str:
@@ -123,7 +187,7 @@ def get_welsh_hospital_name(english_name: str) -> str:
 
 def lookup_postcode(postcode: str) -> dict[str, Any]:
     """Validate a Welsh postcode via Postcodes.io and return its coordinates."""
-    normalised_postcode = "".join(str(postcode or "").upper().split())
+    normalised_postcode = _normalise_postcode(postcode)
     if not normalised_postcode:
         raise ValueError("Please enter a postcode.")
 
@@ -244,26 +308,46 @@ def _add_straight_line_distance(
     return results
 
 
-def format_duration(total_minutes: int) -> str:
-    """Convert total minutes into an HHhr MMm or X mins string format."""
+def format_miles(miles: float | int | None) -> str:
+    """Format distance in miles to one decimal place (e.g. '12.4 mi')."""
+    if miles is None:
+        return "Unavailable"
+    try:
+        val = float(miles)
+    except (TypeError, ValueError):
+        return "Unavailable"
+    if np.isnan(val) or val < 0:
+        return "Unavailable"
+    return f"{val:.1f} mi"
+
+
+def format_duration(seconds: float | int | None) -> str:
+    """Convert seconds into '1 hr 32min', '2 hrs 15min' (>= 1 hr), or '32 min' (< 1 hr)."""
+    if seconds is None:
+        return "Unavailable"
+    try:
+        secs = float(seconds)
+    except (TypeError, ValueError):
+        return "Unavailable"
+    if np.isnan(secs) or secs < 0:
+        return "Unavailable"
+
+    total_minutes = int(round(secs / 60.0))
     hours = total_minutes // 60
     mins = total_minutes % 60
-    if hours == 0:
-        return f"{mins} mins"
-    return f"{hours:02d}hr {mins:02d}m"
+    if hours > 0:
+        hr_label = "hr" if hours == 1 else "hrs"
+        return f"{hours} {hr_label} {mins}min"
+    return f"{mins} min"
 
 
-def _add_osrm_travel_information(
+def _add_precalculated_travel_information(
     hospitals: pd.DataFrame,
-    user_latitude: float,
-    user_longitude: float,
+    postcode: str,
 ) -> pd.DataFrame:
-    """Query the free public OSRM API for driving and walking distance & duration."""
-    results = hospitals.dropna(subset=["lat", "long"]).copy()
-    if results.empty:
-        raise ValueError(
-            "No coordinate data is available for hospitals offering this scan."
-        )
+    """Populate driving/walking distance and duration from pre-calculated CSV lookup."""
+    results = hospitals.copy()
+    pc_key = _normalise_postcode(postcode)
 
     for column_name in (
         "driving_distance",
@@ -274,45 +358,19 @@ def _add_osrm_travel_information(
         results[column_name] = "Unavailable"
 
     for index, hospital in results.iterrows():
-        dest_lat = float(hospital["lat"])
-        dest_lon = float(hospital["long"])
-        # OSRM expects coordinates as longitude,latitude
-        coords_segment = f"{float(user_longitude)},{float(user_latitude)};{dest_lon},{dest_lat}"
+        hosp_name = str(hospital.get("Hospital Name") or "").strip()
+        entry = TRAVEL_LOOKUP.get((pc_key, hosp_name))
+        if not entry:
+            continue
 
-        for travel_mode, osrm_profile in [("driving", "driving"), ("walking", "foot")]:
-            distance_column = f"{travel_mode}_distance"
-            duration_column = f"{travel_mode}_duration"
-
-            route_url = (
-                f"{OSRM_BASE_URL}/{osrm_profile}/{coords_segment}"
-                "?overview=false&alternatives=false&steps=false"
-            )
-
-            try:
-                response = requests.get(
-                    route_url,
-                    headers=OSRM_HEADERS,
-                    timeout=6,
-                )
-                if response.status_code == 200:
-                    payload = response.json()
-                    routes = payload.get("routes", [])
-                    if payload.get("code") == "Ok" and routes:
-                        route = routes[0]
-                        distance_meters = float(route.get("distance", 0.0))
-                        distance_miles = distance_meters * 0.000621371
-                        results.at[index, distance_column] = f"{distance_miles:.1f} mi"
-
-                        duration_seconds = float(route.get("duration", 0.0))
-                        mins = max(1, round(duration_seconds / 60.0))
-                        results.at[index, duration_column] = format_duration(mins)
-            except Exception as error:
-                LOGGER.warning(
-                    "OSRM %s route lookup failed for %s: %s",
-                    travel_mode,
-                    hospital.get("Hospital Name"),
-                    error,
-                )
+        results.at[index, "driving_distance"] = format_miles(entry.get("driving_miles"))
+        results.at[index, "driving_duration"] = format_duration(
+            entry.get("driving_seconds")
+        )
+        results.at[index, "walking_distance"] = format_miles(entry.get("walking_miles"))
+        results.at[index, "walking_duration"] = format_duration(
+            entry.get("walking_seconds")
+        )
 
     return results
 
@@ -332,7 +390,7 @@ def get_nearest_hospitals(
     scan_choice: str,
     limit: int = 3,
 ) -> dict[str, Any]:
-    """Return the nearest hospitals that offer the chosen scan with OSRM travel info."""
+    """Return the nearest hospitals that offer the chosen scan with pre-calculated travel info."""
     if limit < 1:
         raise ValueError("The hospital limit must be at least 1.")
 
@@ -350,10 +408,9 @@ def get_nearest_hospitals(
         "_distance_miles",
     ).copy()
 
-    nearest_hospitals = _add_osrm_travel_information(
+    nearest_hospitals = _add_precalculated_travel_information(
         nearest_hospitals,
-        postcode_details["latitude"],
-        postcode_details["longitude"],
+        postcode_details["postcode"],
     )
 
     return {
